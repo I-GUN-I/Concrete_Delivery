@@ -1,0 +1,47 @@
+::deep .fleet-table {
+    --col-gap: 0;
+    width: 100%;
+    min-width: 680px;
+    margin-inline: auto;
+    table-layout: fixed;
+}
+
+::deep .fleet-table th,
+::deep .fleet-table td {
+    text-align: center;
+}
+
+::deep .fleet-table .col-header-content {
+    justify-content: center;
+    padding-right: 0;
+}
+
+::deep .fleet-table .col-title {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+}
+
+::deep .fleet-table .sort-indicator {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    margin-top: -0.5rem;
+}
+
+@media (max-width: 640px) {
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .panel-heading {
+        padding: 1rem;
+    }
+
+    .data-panel .table-responsive {
+        padding: 0 0.5rem;
+    }
+}

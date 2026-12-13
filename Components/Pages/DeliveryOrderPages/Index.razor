@@ -1,0 +1,72 @@
+@page "/deliveryorders"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Dispatcher, Admin")]
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Concrete_Delivery.Models
+@using Concrete_Delivery.Helpers
+@inject Concrete_Delivery.Services.DeliveryOrderService DeliveryOrderService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Delivery Orders</PageTitle>
+
+<section class="page-heading orders-heading">
+    <div class="heading-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3h7l4 4v14H5V3h3Z" />
+            <path d="M14 3v5h5M8 13h8M8 17h8" />
+        </svg>
+    </div>
+    <div class="heading-copy">
+        <p class="eyebrow">Operations</p>
+        <h1>Delivery orders</h1>
+        <p class="page-description">Review and manage concrete deliveries.</p>
+    </div>
+    <a class="btn btn-primary create-order" href="deliveryorders/create">
+        <span aria-hidden="true">+</span> New order
+    </a>
+</section>
+
+<section class="data-panel" aria-label="Delivery orders">
+    <div class="panel-heading">
+        <div>
+            <h2>All orders</h2>
+            <p>Current delivery schedule</p>
+        </div>
+        <span class="record-count">@Orders.Count @(Orders.Count == 1 ? "order" : "orders")</span>
+    </div>
+    <div class="table-responsive">
+        <QuickGrid Class="table table-hover align-middle orders-table" Items="Orders.AsQueryable()">
+            <PropertyColumn Title="Order #" Property="deliveryorder => deliveryorder.Order_number" />
+            <TemplateColumn Title="Date (GMT+7)" Context="deliveryorder">
+                @deliveryorder.Order_datetime.ToGmt7().ToString("yyyy-MM-dd")
+            </TemplateColumn>
+            <TemplateColumn Title="Time (GMT+7)" Context="deliveryorder">
+                @deliveryorder.Order_datetime.ToGmt7().ToString("HH:mm")
+            </TemplateColumn>
+            <PropertyColumn Title="Customer" Property="deliveryorder => deliveryorder.Order_customer" />
+            <PropertyColumn Title="Site" Property="deliveryorder => deliveryorder.Order_site" />
+            <PropertyColumn Title="Mix" Property="deliveryorder => deliveryorder.Order_bom" />
+            <PropertyColumn Title="Quantity" Property="deliveryorder => deliveryorder.Order_quantity" />
+            <TemplateColumn Title="Truck mixer" Context="deliveryorder">
+                @(deliveryorder.TruckMixer?.Truck_number ?? "unassigned")
+            </TemplateColumn>
+
+            <TemplateColumn Title="Actions" Context="deliveryorder">
+                <div class="row-actions">
+                    <a href="@($"deliveryorders/edit?order_id={deliveryorder.Order_Id}")">Edit</a>
+                    <a href="@($"deliveryorders/details?order_id={deliveryorder.Order_Id}")">Details</a>
+                    <a class="delete-action" href="@($"deliveryorders/delete?order_id={deliveryorder.Order_Id}")">Delete</a>
+                </div>
+            </TemplateColumn>
+        </QuickGrid>
+    </div>
+</section>
+
+@code {
+    private List<DeliveryOrder> Orders { get; set; } = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        Orders = await DeliveryOrderService.GetAllAsync();
+    }
+}

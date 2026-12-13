@@ -1,0 +1,116 @@
+@page "/deliveryorders/create"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Dispatcher, Admin")]
+@using Concrete_Delivery.Models
+@using Concrete_Delivery.Helpers
+@inject Concrete_Delivery.Services.DeliveryOrderService DeliveryOrderService
+@inject NavigationManager NavigationManager
+
+<PageTitle>New Delivery Order</PageTitle>
+
+<section class="order-page">
+    <header class="order-page-heading">
+        <a class="order-back-link" href="/deliveryorders" aria-label="Back to delivery orders">? Orders</a>
+        <p class="eyebrow">Operations</p>
+        <h1>New delivery order</h1>
+        <p class="page-description">Enter the details for this concrete delivery.</p>
+    </header>
+
+    <section class="order-form-card" aria-label="New delivery order details">
+        <EditForm method="post" Model="DeliveryOrder" OnValidSubmit="AddDeliveryOrder" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="order_number" class="form-label">Order number</label>
+                <InputText id="order_number" @bind-Value="DeliveryOrder.Order_number" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => DeliveryOrder.Order_number" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="order_datetime" class="form-label">Order date and time (GMT+7):</label>
+                <InputDate id="order_datetime" Type="InputDateType.DateTimeLocal" @bind-Value="DeliveryOrder.Order_datetime" class="form-control" aria-required="true" />
+                <ValidationMessage For="() => DeliveryOrder.Order_datetime" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="order_customer" class="form-label">Customer</label>
+                <InputText id="order_customer" @bind-Value="DeliveryOrder.Order_customer" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => DeliveryOrder.Order_customer" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="order_site" class="form-label">Delivery site</label>
+                <InputText id="order_site" @bind-Value="DeliveryOrder.Order_site" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => DeliveryOrder.Order_site" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="order_bom" class="form-label">Concrete mix</label>
+                <InputText id="order_bom" @bind-Value="DeliveryOrder.Order_bom" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => DeliveryOrder.Order_bom" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="order_quantity" class="form-label">Quantity</label>
+                <InputNumber id="order_quantity" @bind-Value="DeliveryOrder.Order_quantity" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => DeliveryOrder.Order_quantity" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="truckid" class="form-label">Truck mixer (optional)</label>
+                <InputSelect id="truckid" TValue="int?" @bind-Value="DeliveryOrder.TruckId" class="form-control">
+                    <option value="">None</option>
+                    @foreach (var truck in TruckMixers)
+                    {
+                        <option value="@truck.Id">@truck.Truck_number (@truck.Truck_capacity m³, @truck.Truck_day from @truck.Truck_time GMT+7)</option>
+                    }
+                </InputSelect>
+                @if (TruckMixers.Count > 0 && !AvailableTruckMixers.Any())
+                {
+                    <small class="form-text text-muted">No trucks meet this order's capacity and availability requirements.</small>
+                }
+            </div>
+            @if (!string.IsNullOrWhiteSpace(AvailabilityError))
+            {
+                <div class="alert alert-danger" role="alert">@AvailabilityError</div>
+            }
+            <div class="order-form-actions">
+                <a class="btn btn-light" href="/deliveryorders">Cancel</a>
+                <button type="submit" class="btn btn-primary">Create order</button>
+            </div>
+        </EditForm>
+    </section>
+</section>
+
+@code {
+    [SupplyParameterFromForm]
+    private DeliveryOrder DeliveryOrder { get; set; } = default!;
+
+    private List<TruckMixer> TruckMixers { get; set; } = [];
+    private IEnumerable<TruckMixer> AvailableTruckMixers => DeliveryOrderService.GetEligibleTruckMixers(DeliveryOrder, TruckMixers);
+    private string? AvailabilityError { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (DeliveryOrder is null)
+        {
+            DeliveryOrder = new();
+            DeliveryOrder.Order_datetime = DeliveryOrder.Order_datetime.ToGmt7();
+        }
+
+        TruckMixers = await DeliveryOrderService.GetTruckMixersAsync();
+    }
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddDeliveryOrder()
+    {
+        AvailabilityError = await DeliveryOrderService.CreateAsync(DeliveryOrder);
+        if (AvailabilityError is not null)
+        {
+            return;
+        }
+
+        NavigationManager.NavigateTo("/deliveryorders");
+    }
+
+}

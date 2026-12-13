@@ -1,0 +1,25 @@
+﻿@page "/"
+
+<PageTitle>Concrete Delivery</PageTitle>
+
+<section class="welcome-panel">
+    <div class="welcome-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z" />
+            <circle cx="7" cy="18" r="2" />
+            <circle cx="18" cy="18" r="2" />
+            <path d="m7 4 5 2-2 3-5-2z" />
+        </svg>
+    </div>
+    <h1 class="eyebrow">Concrete delivery</h1>
+    <p class="welcome-description">A place to manage your concrete delivery operations.</p>
+    <AuthorizeView>
+        <NotAuthorized>
+            <p class="welcome-description">Please login to access the operation pages.</p>
+        </NotAuthorized>
+        <Authorized>
+            <a class="btn btn-primary" href="truckmixers">View truck mixers <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="deliveryorders">View delivery <span aria-hidden="true">→</span></a>
+        </Authorized>
+    </AuthorizeView>
+</section>

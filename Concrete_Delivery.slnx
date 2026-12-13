@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Concrete_Delivery.csproj" />
+  <Project Path="Test/Concrete_DO_TEST/Concrete_DO_TEST.csproj" />
+</Solution>

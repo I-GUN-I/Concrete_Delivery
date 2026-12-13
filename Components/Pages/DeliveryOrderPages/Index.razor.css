@@ -1,0 +1,60 @@
+::deep .orders-table {
+    --col-gap: 0;
+    width: 100%;
+    min-width: 1050px;
+    margin-inline: auto;
+    table-layout: fixed;
+}
+
+::deep .orders-table th,
+::deep .orders-table td {
+    text-align: center;
+}
+
+::deep .orders-table .col-header-content {
+    justify-content: center;
+    padding-right: 0;
+}
+
+::deep .orders-table .col-title {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+}
+
+::deep .orders-table .sort-indicator {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    margin-top: -0.5rem;
+}
+
+::deep .orders-table .row-actions {
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .heading-copy {
+        flex: 1 1 calc(100% - 4.25rem);
+    }
+
+    .create-order {
+        margin: 0.25rem 0 0 4.25rem;
+    }
+
+    .panel-heading {
+        padding: 1rem;
+    }
+
+    .data-panel .table-responsive {
+        padding: 0 0.5rem;
+    }
+}

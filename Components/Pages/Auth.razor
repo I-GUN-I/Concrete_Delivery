@@ -1,0 +1,27 @@
+﻿@page "/auth"
+
+@using Microsoft.AspNetCore.Authorization
+
+@attribute [Authorize]
+
+<PageTitle>Auth</PageTitle>
+
+<h1>You are authenticated</h1>
+
+<AuthorizeView>
+    <div class="text-break">
+        Hello @((context.User.Identity?.Name ?? string.Empty).Split('@')[0])!
+    </div>
+</AuthorizeView>
+
+<AuthorizeView Roles="Trucker">
+    <Authorized>
+        <p>You are a Trucker</p>
+    </Authorized>
+</AuthorizeView>
+
+<AuthorizeView Roles="Dispatcher">
+    <Authorized>
+        <p>You are a Dispatcher</p>
+    </Authorized>
+</AuthorizeView>

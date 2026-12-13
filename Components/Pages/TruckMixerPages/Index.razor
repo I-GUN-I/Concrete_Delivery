@@ -1,0 +1,50 @@
+@page "/truckmixers"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Concrete_Delivery.Models
+@inject Concrete_Delivery.Services.TruckMixerService TruckMixerService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Truck Mixers</PageTitle>
+
+<section class="page-heading fleet-heading">
+    <div class="heading-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h11v10H3zM14 11h4l3 3v3h-7z" />
+            <circle cx="7" cy="18" r="2" />
+            <circle cx="18" cy="18" r="2" />
+            <path d="m7 4 5 2-2 3-5-2z" />
+        </svg>
+    </div>
+    <div class="heading-copy">
+        <p class="eyebrow">Fleet</p>
+        <h1>Truck mixers</h1>
+        <p class="page-description">Check mixer capacity and availability.</p>
+    </div>
+</section>
+
+<section class="data-panel" aria-label="Truck mixers">
+    <div class="panel-heading">
+        <div>
+            <h2>Fleet overview</h2>
+            <p>Registered truck mixers</p>
+        </div>
+        <span class="record-count">@TruckMixers.Count @(TruckMixers.Count == 1 ? "mixer" : "mixers")</span>
+    </div>
+    <div class="table-responsive">
+        <QuickGrid Class="table table-hover align-middle fleet-table" Items="TruckMixers.AsQueryable()">
+            <PropertyColumn Title="Truck number" Property="truckmixer => truckmixer.Truck_number" />
+            <PropertyColumn Title="Capacity" Property="truckmixer => truckmixer.Truck_capacity" />
+            <PropertyColumn Title="Available time (GMT+7)" Property="truckmixer => truckmixer.Truck_time" />
+            <PropertyColumn Title="Available day" Property="truckmixer => truckmixer.Truck_day" />
+        </QuickGrid>
+    </div>
+</section>
+
+@code {
+    private List<TruckMixer> TruckMixers { get; set; } = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        TruckMixers = await TruckMixerService.GetAllAsync();
+    }
+}

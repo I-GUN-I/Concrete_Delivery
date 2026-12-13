@@ -1,0 +1,6 @@
+@media (max-width: 640px) {
+    .welcome-panel {
+        margin: 1rem auto;
+        border-radius: 16px;
+    }
+}

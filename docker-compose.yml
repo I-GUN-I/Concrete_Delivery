@@ -1,0 +1,18 @@
+services:
+  concrete-delivery:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__DefaultConnection: Data Source=/app/data/ConcreteDelivery.db
+    volumes:
+      - concrete-delivery-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  concrete-delivery-data:
