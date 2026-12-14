@@ -70,7 +70,7 @@
                         <option value="">None</option>
                         @foreach (var truck in TruckMixers)
                         {
-                            <option value="@truck.Id">@truck.Truck_number (@truck.Truck_capacity m³, @truck.Truck_day from @truck.Truck_time GMT+7)</option>
+                            <option value="@truck.Id">@truck.Truck_number (@truck.Truck_capacity (m3), @truck.Truck_day from @truck.Truck_time GMT+7)</option>
                         }
                     </InputSelect>
                     @if (TruckMixers.Count > 0 && !AvailableTruckMixers.Any())
