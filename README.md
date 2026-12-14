@@ -13,10 +13,23 @@ Concrete Delivery is a .NET 11 server-rendered Blazor application for scheduling
 - Automatically apply EF Core migrations and seed accounts, trucks, and sample orders at startup.
 - Run in Docker with SQLite stored in a persistent named volume.
 
-## User Roles
-Admin and Create, view, edit, delete both delivery orders and truck mixers but can also register new users.
-Dispatcher can create, view, edit, and delete delivery orders but can only view truck mixers.
-Trucker can only view delivery orders and truck mixers.
+## User Roles and Permissions
+The system has three user roles: **Admin**, **Dispatcher**, and **Trucker**. Each role has specific permissions based on its responsibilities.
+
+### Admin
+- Can create, view, edit, and delete delivery orders.
+- Can create, view, edit, and delete truck mixers.
+- Can register new user accounts.
+
+### Dispatcher
+- Can create, view, edit, and delete delivery orders.
+- Can only view truck mixers.
+- Cannot register new users.
+
+### Trucker
+- Can only view delivery orders.
+- Can only view truck mixers.
+- Has read-only access to the system.
 
 The delivery and truck mixer data are also protected by page-level authorization. Unauthenticated users are directed to the login page.
 
@@ -129,22 +142,6 @@ Truck and order seed records are only added when their corresponding records do 
 - **Data:** `ApplicationDbContext` combines Identity stores with delivery and truck entities.
 - **Persistence:** SQLite stores the Identity, delivery, and truck data.
 - **Deployment:** Docker Compose runs the published app on Linux and mounts persistent SQLite storage at `/app/data`.
-
-## Configuration
-
-The Docker Compose file sets the production database connection string to:
-
-```text
-Data Source=/app/data/ConcreteDelivery.db
-```
-
-For local execution, the default connection string is read from `appsettings.json`:
-
-```text
-Data Source=ConcreteDelivery.db
-```
-
-Environment-specific overrides can be supplied using standard ASP.NET Core configuration environment variables.
 
 ## Swagger
 
