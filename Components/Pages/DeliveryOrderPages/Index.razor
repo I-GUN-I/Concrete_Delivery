@@ -36,7 +36,7 @@
     </div>
     <div class="table-responsive">
         <QuickGrid Class="table table-hover align-middle orders-table" Items="Orders.AsQueryable()">
-            <PropertyColumn Title="Order #" Property="deliveryorder => deliveryorder.Order_number" />
+            <PropertyColumn Title="Order Number" Property="deliveryorder => deliveryorder.Order_number" />
             <TemplateColumn Title="Date (GMT+7)" Context="deliveryorder">
                 @deliveryorder.Order_datetime.ToGmt7().ToString("yyyy-MM-dd")
             </TemplateColumn>
@@ -46,9 +46,9 @@
             <PropertyColumn Title="Customer" Property="deliveryorder => deliveryorder.Order_customer" />
             <PropertyColumn Title="Site" Property="deliveryorder => deliveryorder.Order_site" />
             <PropertyColumn Title="Mix" Property="deliveryorder => deliveryorder.Order_bom" />
-            <PropertyColumn Title="Quantity" Property="deliveryorder => deliveryorder.Order_quantity" />
+            <PropertyColumn Title="Quantity (m3)" Property="deliveryorder => deliveryorder.Order_quantity" />
             <TemplateColumn Title="Truck mixer" Context="deliveryorder">
-                @(deliveryorder.TruckMixer?.Truck_number ?? "unassigned")
+                @(deliveryorder.TruckMixer?.Truck_number ?? "Unassigned")
             </TemplateColumn>
 
             <TemplateColumn Title="Actions" Context="deliveryorder">
