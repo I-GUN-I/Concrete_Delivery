@@ -20,18 +20,18 @@
                     <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
                 </NavLink>
 
-                <AuthorizeView Roles="Dispatcher">
-                    <Authorized>
-                        <NavLink class="nav-link" href="deliveryorders" Match="NavLinkMatch.All">
-                            <span class="bi bi-receipt-nav-menu" aria-hidden="true"></span> Delivery Orders
-                        </NavLink>
-                    </Authorized>
-                </AuthorizeView>
-
                 <AuthorizeView Roles="Admin">
                     <Authorized>
                         <NavLink class="nav-link" href="Account/Register" Match="NavLinkMatch.All">
                             <span class="bi bi-person-nav-menu" aria-hidden="true"></span> Register User
+                        </NavLink>
+                    </Authorized>
+                </AuthorizeView>
+
+                <AuthorizeView Roles="Dispatcher, Admin">
+                    <Authorized>
+                        <NavLink class="nav-link" href="deliveryorders" Match="NavLinkMatch.All">
+                            <span class="bi bi-receipt-nav-menu" aria-hidden="true"></span> Delivery Orders
                         </NavLink>
                     </Authorized>
                 </AuthorizeView>

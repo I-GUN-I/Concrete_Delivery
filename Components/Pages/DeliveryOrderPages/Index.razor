@@ -38,7 +38,7 @@
         <QuickGrid Class="table table-hover align-middle orders-table" Items="Orders.AsQueryable()">
             <PropertyColumn Title="Order Number" Property="deliveryorder => deliveryorder.Order_number" />
             <TemplateColumn Title="Date (GMT+7)" Context="deliveryorder">
-                @deliveryorder.Order_datetime.ToGmt7().ToString("yyyy-MM-dd")
+                @deliveryorder.Order_datetime.ToGmt7().ToString("dd-MM-yyyy")
             </TemplateColumn>
             <TemplateColumn Title="Time (GMT+7)" Context="deliveryorder">
                 @deliveryorder.Order_datetime.ToGmt7().ToString("HH:mm")

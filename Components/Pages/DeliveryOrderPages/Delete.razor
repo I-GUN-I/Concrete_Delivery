@@ -32,7 +32,7 @@
                 <h2>@deliveryorder.Order_number</h2>
             </div>
             <dl class="order-details-grid">
-                <div class="order-detail"><dt>Order date</dt><dd>@deliveryorder.Order_datetime.ToGmt7().ToString("yyyy-MM-dd")</dd></div>
+                <div class="order-detail"><dt>Order date</dt><dd>@deliveryorder.Order_datetime.ToGmt7().ToString("dd-MM-yyyy")</dd></div>
                 <div class="order-detail"><dt>Order time (GMT+7)</dt><dd>@deliveryorder.Order_datetime.ToGmt7().ToString("HH:mm")</dd></div>
                 <div class="order-detail"><dt>Customer</dt><dd>@deliveryorder.Order_customer</dd></div>
                 <div class="order-detail"><dt>Site</dt><dd>@deliveryorder.Order_site</dd></div>
